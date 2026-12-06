@@ -64,7 +64,7 @@ def create_app(database_path="social.db"):
     def home(request:Request):
         with connect(request) as db:
             rows = db.execute("""
-                SELECT username, message, created_at
+                SELECT username, age, message, messages.id, created_at
                 FROM users
                 JOIN messages ON messages.sender_id = users.id
                 ORDER BY created_at DESC
