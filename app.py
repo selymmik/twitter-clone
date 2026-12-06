@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
 from db_create import initialize_database
+from datetime import datetime
 
 HERE = Path(__file__).resolve().parent
 
@@ -35,6 +36,12 @@ def create_app(database_path="social.db"):
     app.state.database_path = Path(database_path).resolve()
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
+    def pretty_time(text):
+        d = datetime.strptime(text, "%Y-%m-%d %H:%M:%S")
+        v = datetime.strftime(d, "%b-%d-%Y-%I-%M-%p")
+        return v
+    templates.env.filters["pretty_time"] = pretty_time
+         
 
     @app.get("/health")
     def health():
