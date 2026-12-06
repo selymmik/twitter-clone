@@ -1,0 +1,28 @@
+/* Add shared styles for your message board. */
+.test {
+    list-style-type: none;
+    padding: 10px;
+    margin: 0;
+    overflow: hidden;
+    background-color: lightblue;
+    border: 0.5px solid black;
+}
+.test li {
+    float: left;
+}
+.test li a {
+    display: block;
+    color: black;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+.test li a:hover {
+    background-color: lightcoral;
+    border: 2px solid black;
+
+}
+
+img {
+    width: 60px;
+}
