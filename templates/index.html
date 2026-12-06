@@ -2,12 +2,11 @@
 {% block content %}
 <h2>Your feed</h2>
   {% for message in messages %}
-    <article data-message-id="{{message.id}}" 
-    time-datetime="{{message.created_at}}">
+    <article data-message-id="{{message.id}}">
         <p>{{ message.username}}
             {{message.age}}
             {{message.message}}
-            {{message.created_at}}
+            <time datetime="{{message.created_at}}"></time>
         </p>
     </article>
 {% endfor %}
