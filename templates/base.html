@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}My community{% endblock %}</title>
+  <link rel="icon" type="image/png" href="static/logo_tile.png">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1> Twitter clone </h1>
+    <h1> <img src="/static/logo_tile.png" alt="Twitter logo"> Twitter_2 </h1>
   <ul class="test">
-    <li><a href="/"><img src="/static/logo.png" alt="Twitter logo"> Home</a></li>
-    <li><a href="/create_message">New Tweet</a></li>
-    <li><a href="/create_user">Create an account</a></li>
-    <li><a href="/login">Log in</a></li>
-    <li><a href="/logout">Log out</a></li>
+    <li><a href="/"><img src="/static/home.png" alt="Twitter logo"> Home</a></li>
+    <li><a href="/create_message"><img src="/static/post.png" alt="New post"> New Tweet</a></li>
+    <li><a href="/create_user"><img src="/static/signup.png" alt="New Account"> Create an account</a></li>
+    <li><a href="/login"><img src="/static/login.png" alt="Log in"> Log in</a></li>
+    <li><a href="/logout"><img src="/static/logout.png" alt="Log out"> Log out</a></li>
+
   </ul>
   {% block content %}{% endblock %}
 </body>
 </html>
+

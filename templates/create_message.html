@@ -1,4 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Create a tweet</h2>
+{% if error %}
+<p style="color: red;">{{ error }}</p>
+{% endif %}
+<form action="/create_message" method="post">
+    <label>Tweet anything!  <input name="message"></label>
+    <button type="submit">Post Tweet</button>
+</form>
 {% endblock %}

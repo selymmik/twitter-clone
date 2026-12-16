@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reply to a post</h2>
+
+<div class="post">
+  <b>{{ post.username }}</b> ({{ post.age }}) · {{ post.created_at | pretty_time }}
+  {% if post.edited %}<span style="color:gray">(edited)</span>{% endif %}
+  <p>{{ post.message }}</p>
+</div>
+
+<form action="/reply/{{ post.id }}" method="post">
+  <textarea name="message" placeholder="Write your reply..."></textarea>
+  <button type="submit">Reply</button>
+</form>
+{% endblock %}

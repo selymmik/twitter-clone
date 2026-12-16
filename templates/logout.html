@@ -1,4 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Log out of an account</h2>
+<h2>You have successfully logged out of your account</h2>
+{% if error %}
+<p style="color: red;">{{ error }}</p>
+{% endif %}
 {% endblock %}

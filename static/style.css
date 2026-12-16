@@ -1,28 +1,68 @@
 /* Add shared styles for your message board. */
+/* Applies to the entire page */
+@import url('https://googleapis.com');
+
+/* Example pairing Fredoka headings with a clean, friendly body font */
+h1, h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+}
+
+body {
+  font-family: 'Nunito', 'Helvetica Neue', sans-serif;
+}
+
 .test {
     list-style-type: none;
     padding: 10px;
     margin: 0;
     overflow: hidden;
     background-color: lightblue;
-    border: 0.5px solid black;
+    border: 0.25px  black;
+    border-radius: 10px;
 }
 .test li {
     float: left;
 }
+
+.test li h1 {
+    float: center;
+}
+
 .test li a {
     display: block;
     color: black;
-    text-align: center;
+    text-align: top;
     padding: 14px 16px;
     text-decoration: none;
 }
 .test li a:hover {
     background-color: lightcoral;
-    border: 2px solid black;
+    border: 0.25px  black;
+    border-radius: 10px;
 
 }
 
 img {
-    width: 60px;
+    width: 30px;
 }
+
+.post {
+    list-style-type: none;
+    padding: 5px;
+    margin: 10px;
+    overflow: hidden;
+    background-color: orange;
+    border: 0.25px  black;
+    border-radius: 10px;
+
+}
+
+.post:hover{
+    background-color: lightgoldenrodyellow;
+    padding:10px;
+    margin: 30px;
+    border: 0.25px  black;
+    border-radius: 10px;
+}
+    
