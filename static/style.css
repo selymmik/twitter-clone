@@ -74,7 +74,7 @@ img {
     padding: 5px;
     margin: 10px;
     overflow: hidden;
-    background-color: orange;
+    background-color: lightskyblue;
     border: 0.25px  black;
     border-radius: 10px;
 
@@ -83,7 +83,7 @@ img {
 }
 
 .post:hover{
-    background-color: lightgoldenrodyellow;
+    background-color: lightcoral;
     padding:10px;
     border: 0.25px  black;
     border-radius: 10px;
