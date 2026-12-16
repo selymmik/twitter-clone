@@ -7,13 +7,17 @@
 
 ---
 
-## Features to grade
+## Features
 
 | Feature | Points |
 |---|---|
 | Edit & delete posts — owner-only, edits are marked "(edited)" | 5 |
 | Search posts — SQL `LIKE`, shows a "no results" message | 5 |
 | Replies — reply to any post, shown labeled "reply to <author>" | 5 |
+
+QOL features
+- Hover animations and higlighting
+- Context sensitive text - welcome message and log out item in menu bar
 
 All core routes (login, logout, create account with an 18+ check, posting, and the
 home feed) use parameterized SQL (`?` placeholders) to prevent SQL injections.
