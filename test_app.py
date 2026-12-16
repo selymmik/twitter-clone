@@ -20,12 +20,7 @@ def client(tmp_path):
 def login(client, username="quail", password="acorn"):
     return client.post("/login", data={"username": username, "password": password})
 
-def test_signup_blank_confirm_shows_error(client):
-    r = client.post("/create_user", data={
-        "username": "blank", "password": "pw", "confirm": ""})
-    assert r.status_code == 200
-    login(client, "blank", "pw")
-    assert "user_id" not in client.cookies
+
 
 def feed(client):
     return client.get("/").text
@@ -58,7 +53,13 @@ def test_signup_then_login(client):
     assert r.status_code == 303
     login(client, "robin", "pw")
     assert "user_id" in client.cookies
-
+    
+def test_signup_blank_confirm_shows_error(client):
+    r = client.post("/create_user", data={
+        "username": "blank", "password": "pw", "confirm": ""})
+    assert r.status_code == 200
+    login(client, "blank", "pw")
+    assert "user_id" not in client.cookies
 
 def test_signup_under_18_rejected(client):
     client.post("/create_user", data={

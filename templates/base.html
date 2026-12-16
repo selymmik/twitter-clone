@@ -20,7 +20,7 @@
     </form></a></li>
     {% if user %}
       <li><a href="/create_message"><img src="/static/post.png" alt="New post"> New Tweet</a></li>
-      <li><a href="/logout"><img src="/static/logout.png" alt="Log out"> Log out</a></li>
+      <li><a href="/logout"><img src="/static/logout.png" alt="Log out"> Log out of {{user.username}}</a></li>
     {% else %}
       <li><a href="/login"><img src="/static/login.png" alt="Log in"> Log in</a></li>
       <li><a href="/create_user"><img src="/static/signup.png" alt="New Account"> Create an account</a></li>
