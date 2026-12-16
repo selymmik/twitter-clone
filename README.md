@@ -14,7 +14,6 @@
 | Edit & delete posts — owner-only, edits are marked "(edited)" | 5 |
 | Search posts — SQL `LIKE`, shows a "no results" message | 5 |
 | Replies — reply to any post, shown labeled "reply to <author>" | 5 |
-| **Total** | **15** |
 
 All core routes (login, logout, create account with an 18+ check, posting, and the
 home feed) use parameterized SQL (`?` placeholders) to prevent SQL injections.
