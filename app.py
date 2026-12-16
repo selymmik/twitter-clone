@@ -240,7 +240,8 @@ def create_app(database_path="social.db"):
             db.execute(
                 "INSERT INTO users (username, password) VALUES (?, ?)",
                 #"INSERT INTO users (username, age, password) VALUES (?, ?, ?)",
-                (username, age, password),
+                #(username, age, password),
+                (username, password),
             )
         # account made — send them to log in
         return RedirectResponse(url="/login", status_code=status.HTTP_303_SEE_OTHER)
