@@ -177,8 +177,10 @@ def create_app(database_path="social.db"):
 
     @app.get("/create_message", response_class=HTMLResponse)
     def create_message(request: Request):
-        return templates.TemplateResponse(request, "create_message.html")
-
+        return templates.TemplateResponse(request, "create_message.html",
+                                          context= {"user": current_user(request)}
+                                          )
+    
     @app.post("/create_message")
     def create_message_submit(
         request: Request,
