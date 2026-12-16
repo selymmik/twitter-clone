@@ -150,7 +150,13 @@ def create_app(database_path="social.db"):
             return templates.TemplateResponse(request, "index.html")
 
     @app.post("/search")
-    def search(request: Request, search: str = Form(...)):
+    def search(request: Request, search: str = Form("")):
+        if not search:
+            return templates.TemplateResponse(
+                request,
+                "index.html",
+                context={"error": "You did not enter anything into the search bar"},
+                )
         with connect(request) as db:
             rows = db.execute(
                 """
@@ -176,7 +182,7 @@ def create_app(database_path="social.db"):
     @app.post("/create_message")
     def create_message_submit(
         request: Request,
-        message: str = Form (...)
+        message: str = Form ("")
     ):
     # check 1: must be logged in, or reject
         user = current_user(request)
@@ -203,20 +209,38 @@ def create_app(database_path="social.db"):
     @app.post("/create_user")
     def create_user_submit(
         request: Request,
-        username: str = Form(...),
-        #age: int = Form(...),
-        password: str = Form(...),
-        confirm: str = Form(...),
+        username: str = Form(""),
+        age: int = Form(""),
+        password: str = Form(""),
+        confirm: str = Form(""),
     ):
-    # check 1: the two passwords agree
+        if not username.strip():
+            return templates.TemplateResponse(
+                request, "create_user.html",
+                context={"error": "Enter a username."},
+            )
+        
+        if not password:
+            return templates.TemplateResponse(
+                request, "create_user.html",
+                context={"error": "Enter a password."},
+            )
+        
         if password != confirm:
             return templates.TemplateResponse(
                 request,
                 "create_user.html",
                 context={"error": "Passwords don't match — try again."},
             )
-
-       # if age < 18:
+        
+        if not confirm:
+            return templates.TemplateResponse(
+                request,
+                "create_user.html",
+                context={"error": "Confirm your password."},
+            )
+        
+        if age < 18:
             return templates.TemplateResponse(
                 request,
                 "create_user.html",
@@ -238,10 +262,8 @@ def create_app(database_path="social.db"):
 
             # both checks passed: create the account
             db.execute(
-                "INSERT INTO users (username, password) VALUES (?, ?)",
-                #"INSERT INTO users (username, age, password) VALUES (?, ?, ?)",
-                #(username, age, password),
-                (username, password),
+                "INSERT INTO users (username, age, password) VALUES (?, ?, ?)",
+                (username, age, password),
             )
         # account made — send them to log in
         return RedirectResponse(url="/login", status_code=status.HTTP_303_SEE_OTHER)
@@ -253,9 +275,21 @@ def create_app(database_path="social.db"):
     @app.post("/login")
     def login_submit(
         request: Request,
-        username: str = Form(...),
-        password: str = Form(...),
+        username: str = Form(""),
+        password: str = Form(""),
     ):
+        if not username.strip():
+            return templates.TemplateResponse(
+                request, "login.html",
+                context={"error": "Enter a username."},
+            )
+        
+        if not password:
+            return templates.TemplateResponse(
+                request, "login.html",
+                context={"error": "Enter a password."},
+            )
+    
         with connect(request) as db:
             row = db.execute(
                 "SELECT id, username FROM users WHERE username = ? AND password = ?",
@@ -277,7 +311,7 @@ def create_app(database_path="social.db"):
             return templates.TemplateResponse(
                 request,
                 "logout.html",
-                context={"error": "You are already logged out."},
+                context={"error": "You are already logged out.", "user": None},
             )
         response = templates.TemplateResponse(request, "logout.html")        
         response.delete_cookie("user_id")

@@ -7,7 +7,7 @@
 
 <form action="/search" method="post">
   <label>
-    <img src="/static/logo_mark.png" alt="" width="24"> Search tweets
+    <img src="/static/search.png" alt="Search Icon" > Search
     <input name="search">
   </label>
   <button type="submit">Search</button>
@@ -26,7 +26,7 @@
     {% if m.reply_to %}<span style="color:gray">↳ reply to {{ m.reply_to }}</span><br>{% endif %}
     {{ m.message }}
     </p>
-
+      
       <a href="/reply/{{ m.id }}">Reply</a>
       <form action="/reply/{{ m.id }}" method="post" style="display:inline">
       </form>

@@ -11,8 +11,15 @@
     <h1> <img src="/static/logo_tile.png" alt="Twitter logo"> Twitter_2 </h1>
   <ul class="test">
     <li><a href="/"><img src="/static/home.png" alt="Twitter logo"> Home</a></li>
-    <li><a href="/create_message"><img src="/static/post.png" alt="New post"> New Tweet</a></li>
+    <li><form action="/search" method="post">
+        <label>
+          <img src="/static/search.png" alt="Search Icon"> Search
+          <input name="search">
+        </label>
+      <button type="submit">Search</button>
+    </form></a></li>
     {% if user %}
+      <li><a href="/create_message"><img src="/static/post.png" alt="New post"> New Tweet</a></li>
       <li><a href="/logout"><img src="/static/logout.png" alt="Log out"> Log out</a></li>
     {% else %}
       <li><a href="/login"><img src="/static/login.png" alt="Log in"> Log in</a></li>

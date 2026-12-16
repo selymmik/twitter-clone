@@ -25,6 +25,23 @@ body {
     float: left;
 }
 
+
+.test li form {
+    display: block;
+    color: black;
+    text-align: top;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+.test li form:hover {
+    background-color: lightcoral;
+    border: 0.25px  black;
+    border-radius: 10px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    transform: translateY(-5px);
+
+}
+
 .test li h1 {
     float: center;
 }
@@ -35,13 +52,16 @@ body {
     text-align: top;
     padding: 14px 16px;
     text-decoration: none;
+    
 }
 .test li a:hover {
     background-color: lightcoral;
     border: 0.25px  black;
     border-radius: 10px;
     transition: transform 0.3s ease, background-color 0.3s ease;
-    transform: translateY(-5px); /* Slightly lifts the button */
+    transform: translateY(-5px);
+    flex: 1; /* Automatically fills remaining space */
+    height: 80%; /* Scales to 80% of the menu bar's height */
 
 }
 
@@ -59,6 +79,7 @@ img {
     border-radius: 10px;
 
 
+
 }
 
 .post:hover{
@@ -68,6 +89,8 @@ img {
     border-radius: 10px;
     transition: transform 0.3s ease, background-color 0.3s ease;
     transform: translateY(-3px);
+
+    
     
 
 }
