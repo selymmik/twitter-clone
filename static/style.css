@@ -40,6 +40,8 @@ body {
     background-color: lightcoral;
     border: 0.25px  black;
     border-radius: 10px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    transform: translateY(-5px); /* Slightly lifts the button */
 
 }
 
@@ -56,13 +58,45 @@ img {
     border: 0.25px  black;
     border-radius: 10px;
 
+
 }
 
 .post:hover{
     background-color: lightgoldenrodyellow;
     padding:10px;
-    margin: 30px;
     border: 0.25px  black;
     border-radius: 10px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    transform: translateY(-3px);
+    
+
 }
     
+
+button {
+  background-color: #007bff;
+  color: white;
+  padding: 3px 6px;
+  border-radius: 6px;
+  /* Animates the transform and background-color smoothly over 0.3 seconds */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+  transform: translateY(-3px); /* Slightly lifts the button */
+}
+
+.post a {
+  background-color: #007bff;
+  color: white;
+  padding: 3px 6px;
+  border-radius: 6px;
+  /* Animates the transform and background-color smoothly over 0.3 seconds */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.post a:hover  {
+  background-color: #0056b3;
+  transform: translateY(-3px); /* Slightly lifts the button */
+}
