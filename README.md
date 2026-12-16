@@ -19,6 +19,8 @@ QOL features
 - Hover animations and higlighting
 - Context sensitive text - welcome message and log out item in menu bar
 - Seach function in menu bar
+- Age verification at the point of creating an account
+
 
 All core routes (login, logout, create account with an 18+ check, posting, and the
 home feed) use parameterized SQL (`?` placeholders) to prevent SQL injections.
