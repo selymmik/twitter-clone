@@ -1,10 +1,9 @@
-# Twitter_2 🐦
+# Twitter_2 
 
-A small campus-board social app experiment
 
 > **Community name:** Twitter_2  
 
-**Live site:** https://YOUR-APP-NAME.onrender.com   ← replace with your Render URL
+**Live site:** https://twitter-clone-0zd8.onrender.com/
 
 ---
 
@@ -18,7 +17,7 @@ A small campus-board social app experiment
 | **Total** | **15** |
 
 All core routes (login, logout, create account with an 18+ check, posting, and the
-home feed) use parameterized SQL (`?` placeholders), not string-built queries.
+home feed) use parameterized SQL (`?` placeholders) to prevent SQL injections.
 
 ---
 
