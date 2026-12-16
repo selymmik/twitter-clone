@@ -5,7 +5,11 @@
   <p style="color: red;">{{ error }}</p>
 {% endif %}
 
-<h2> Welcome {{user.username}}!</h2>
+{% if user %}
+  <h2> Welcome {{user.username}}!</h2>
+{% else %}
+  <h2> Welcome!</h2>
+{% endif %}
 
 <form action="/search" method="post">
   <label>
