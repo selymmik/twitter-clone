@@ -19,7 +19,7 @@
 {% endif %}
 
 {% for m in messages %}
-  <article data-message-id="{{ m.id }}" class="post"></article>
+  <article data-message-id="{{ m.id }}" class="post">
     <b>{{ m.username }}</b> ({{ m.age }}) · {{ m.created_at | pretty_time }}
     {% if m.edited %}<span style="color:gray">(edited)</span>{% endif %}
     <p>
