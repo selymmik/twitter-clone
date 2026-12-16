@@ -238,7 +238,8 @@ def create_app(database_path="social.db"):
 
             # both checks passed: create the account
             db.execute(
-                "INSERT INTO users (username, age, password) VALUES (?, ?, ?)",
+                "INSERT INTO users (username, password) VALUES (?, ?)",
+                #"INSERT INTO users (username, age, password) VALUES (?, ?, ?)",
                 (username, age, password),
             )
         # account made — send them to log in
