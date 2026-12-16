@@ -20,7 +20,7 @@
 
 {% for m in messages %}
   <article data-message-id="{{ m.id }}" class="post">
-    <b>{{ m.username }}</b> ({{ m.age }}) · {{ m.created_at | pretty_time }}
+    <b>{{ m.username }}</b> ({{ m.age }}) · <time datetime="{{ m.created_at }}">{{ m.created_at | pretty_time }}</time>
     {% if m.edited %}<span style="color:gray">(edited)</span>{% endif %}
     <p>
     {% if m.reply_to %}<span style="color:gray">↳ reply to {{ m.reply_to }}</span><br>{% endif %}

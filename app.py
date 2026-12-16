@@ -204,7 +204,7 @@ def create_app(database_path="social.db"):
     def create_user_submit(
         request: Request,
         username: str = Form(...),
-        age: int = Form(...),
+        #age: int = Form(...),
         password: str = Form(...),
         confirm: str = Form(...),
     ):
