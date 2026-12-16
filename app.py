@@ -155,7 +155,7 @@ def create_app(database_path="social.db"):
             return templates.TemplateResponse(
                 request,
                 "index.html",
-                context={"error": "You did not enter anything into the search bar"},
+                context={"error": "You did not enter anything into the search bar", "user": current_user(request)},
                 )
         with connect(request) as db:
             rows = db.execute(
