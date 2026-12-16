@@ -216,7 +216,7 @@ def create_app(database_path="social.db"):
                 context={"error": "Passwords don't match — try again."},
             )
 
-        if age < 18:
+       # if age < 18:
             return templates.TemplateResponse(
                 request,
                 "create_user.html",

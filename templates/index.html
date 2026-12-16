@@ -18,8 +18,8 @@
   {% if not messages %}<p>No posts matched.</p>{% endif %}
 {% endif %}
 
-{% for m in messages %}            {#  ←  m is born here  #}
-  <div class="post">
+{% for m in messages %}
+  <article data-message-id="{{ m.id }}" class="post"></article>
     <b>{{ m.username }}</b> ({{ m.age }}) · {{ m.created_at | pretty_time }}
     {% if m.edited %}<span style="color:gray">(edited)</span>{% endif %}
     <p>
@@ -37,7 +37,7 @@
         <button type="submit">Delete</button>
       </form>
     {% endif %}
-  </div>
+  </article>
 {% endfor %}                        {#  ←  m dies here  #}
 
 {% endblock %}
