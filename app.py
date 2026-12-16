@@ -35,7 +35,7 @@ def owned_post(request, message_id):
         ).fetchone()
     if row is None:
         return None                      # post doesn't exist
-    if row["sender_id"] != int(user_id): # exists, but not theirs
+    if row["sender_id"] != int(user_id): # checks if a post belongs to current logged user for purposes of editing and deletion
         return None
     return row
 
